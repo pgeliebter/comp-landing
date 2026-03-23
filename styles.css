@@ -597,6 +597,80 @@ select {
 
 .share-fallback { margin-top: 4px; }
 
+/* ─── Urgency banner ─── */
+.urgency-banner {
+  background: #0f1235;
+  padding: 56px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.urgency-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0,166,133,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.urgency-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.urgency-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.urgency-headline {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.urgency-body {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 520px;
+}
+.urgency-body strong {
+  color: #fff;
+}
+
+.urgency-cta {
+  flex-shrink: 0;
+  width: auto;
+  max-width: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .urgency-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+  .urgency-cta {
+    width: 100%;
+    max-width: 340px;
+  }
+  .urgency-body {
+    max-width: 100%;
+  }
+}
+
 /* ─── Testimonials ─── */
 .testimonials {
   display: grid;
