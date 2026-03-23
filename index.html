@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lunch Is On Us | Comprehensive Resources, Inc.</title>
+  <meta name="description" content="Sign up as a licensed provider and get a $20 Uber Eats gift card on April 19th. New NYCDOE contracts available for OT, PT, SLP, LCSW, LMHC, and Psych providers.">
+  <meta property="og:title" content="Lunch Is On Us | Comprehensive Resources, Inc.">
+  <meta property="og:description" content="Sign up as a licensed provider and get a $20 Uber Eats gift card on April 19th.">
+  <meta property="og:type" content="website">
+
+  <!-- Critical CSS: hero + header + sticky bar for fast first paint -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      color: #1a1a1a;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero {
+      background: #131946;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px 48px;
+    }
+    .hero-content > * {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s ease-out forwards;
+    }
+    .hero-content > *:nth-child(1) { animation-delay: 0ms; }
+    .hero-content > *:nth-child(2) { animation-delay: 80ms; }
+    .hero-content > *:nth-child(3) { animation-delay: 160ms; }
+    .hero-content > *:nth-child(4) { animation-delay: 240ms; }
+    .hero-content > *:nth-child(5) { animation-delay: 320ms; }
+    .hero-content > *:nth-child(6) { animation-delay: 400ms; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-logo { width: 160px; height: auto; margin-bottom: 8px; }
+    .hero-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8F98E2;
+      margin-bottom: 20px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0, 136, 203, 0.2);
+      border: 1px solid rgba(0, 136, 203, 0.5);
+      color: #0088CB;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #B5BCF0;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.5;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #384AD3;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      width: 100%;
+      max-width: 360px;
+    }
+    .btn-primary:hover { background: #2B3BAD; box-shadow: 0 6px 20px rgba(56, 74, 211, 0.4); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-primary:focus-visible { outline: 3px solid #8F98E2; outline-offset: 2px; }
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #131946;
+      padding: 12px 20px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 20px rgba(19, 25, 70, 0.3);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateY(100%);
+      opacity: 0;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    }
+    .sticky-cta.visible { transform: translateY(0); opacity: 1; }
+    .sticky-cta-text { color: #fff; font-size: 0.8rem; font-weight: 500; flex: 1; margin-right: 12px; }
+    .sticky-cta .btn-sm {
+      background: #384AD3;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sticky-cta .btn-sm:hover { background: #2B3BAD; }
+  </style>
+
+  <!-- Full stylesheet (non-render-blocking) -->
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="styles.css"></noscript>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <picture>
+        <source srcset="assets/logo.webp" type="image/webp">
+        <img src="assets/logo.png" width="160" height="49" alt="Comprehensive Resources, Inc." class="hero-logo" loading="eager" fetchpriority="high">
+      </picture>
+      <p class="hero-tagline">Where Caring Counts!</p>
+      <div><span class="hero-badge">New NYCDOE Contracts</span></div>
+      <h1>Lunch Is On Us!</h1>
+      <p class="hero-sub">Sign up as a licensed provider and we'll email you a <strong>$20 Uber Eats gift card</strong> on April 19th.</p>
+      <a href="#signup-form" class="btn-primary" id="hero-cta">Claim Your Free Lunch</a>
+    </div>
+  </section>
+
+  <!-- ===== VALUE PROP ===== -->
+  <section class="section section--white" id="value-prop">
+    <div class="container">
+      <h2 class="section-title">Why Join Comprehensive Resources?</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Flexible Placements</h3>
+          <p>Work with NYC schools, preschools, hospitals, and rehab centers on your schedule.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>40 Years of Trust</h3>
+          <p>Since 1985, we've matched thousands of providers with rewarding opportunities across the NYC metro area.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <h3>CEU Support</h3>
+          <p>Access continuing education through the Comprehensive Network to keep your credentials current.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section section--tint" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number" aria-hidden="true">1</div>
+          <h3>Sign Up</h3>
+          <p>Fill out the quick form below with your info and NY license number.</p>
+        </div>
+        <div class="step">
+          <div class="step-number" aria-hidden="true">2</div>
+          <h3>Get Matched</h3>
+          <p>A recruiter will reach out about opportunities matching your specialty and location.</p>
+        </div>
+        <div class="step">
+          <div class="step-number" aria-hidden="true">3</div>
+          <h3>Enjoy Lunch On Us</h3>
+          <p>We'll email your $20 Uber Eats gift card on April 19th. Bon appetit!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROVIDER TYPES ===== -->
+  <section class="section section--white" id="provider-types">
+    <div class="container">
+      <h2 class="section-title">Who's Eligible</h2>
+      <p class="section-sub">Licensed New York providers in these disciplines:</p>
+      <div class="badges">
+        <span class="badge">Occupational Therapist (OT)</span>
+        <span class="badge">Physical Therapist (PT)</span>
+        <span class="badge">Speech-Language Pathologist (SLP)</span>
+        <span class="badge">Licensed Clinical Social Worker (LCSW)</span>
+        <span class="badge">Licensed Mental Health Counselor (LMHC)</span>
+        <span class="badge">Psychologist</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGN-UP FORM ===== -->
+  <section class="section section--tint" id="signup-section">
+    <div class="container">
+      <div class="form-card" id="form-card">
+        <h2 class="form-title">Sign Up &mdash; Get Your Free Lunch</h2>
+        <p class="form-sub">April 19th, 2026 &middot; Licensed NY providers</p>
+
+        <form id="signup-form" novalidate>
+          <!-- Honeypot -->
+          <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field-group">
+            <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required minlength="2"
+                   aria-describedby="firstName-error" aria-required="true">
+            <span id="firstName-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required minlength="2"
+                   aria-describedby="lastName-error" aria-required="true">
+            <span id="lastName-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required
+                   aria-describedby="email-error" aria-required="true">
+            <span id="email-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required
+                   placeholder="(555) 555-5555"
+                   aria-describedby="phone-hint phone-error" aria-required="true">
+            <span id="phone-hint" class="field-hint">We'll use this to follow up about opportunities in your area.</span>
+            <span id="phone-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="zip">Current Zip Code <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
+                   pattern="[0-9]{5}" maxlength="5" required
+                   aria-describedby="zip-error" aria-required="true">
+            <span id="zip-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="providerType">Provider Type <span class="required" aria-hidden="true">*</span></label>
+            <select id="providerType" name="providerType" required
+                    aria-describedby="providerType-error" aria-required="true">
+              <option value="">Select your discipline...</option>
+              <option value="OT">Occupational Therapist (OT)</option>
+              <option value="PT">Physical Therapist (PT)</option>
+              <option value="SLP">Speech-Language Pathologist (SLP)</option>
+              <option value="LCSW">Licensed Clinical Social Worker (LCSW)</option>
+              <option value="LMHC">Licensed Mental Health Counselor (LMHC)</option>
+              <option value="Psych">Psychologist</option>
+            </select>
+            <span id="providerType-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="licenseNumber">NY License Number <span class="required" aria-hidden="true">*</span></label>
+            <input type="text" id="licenseNumber" name="licenseNumber" inputmode="numeric"
+                   pattern="[0-9]{6}" maxlength="6" required
+                   aria-describedby="license-hint licenseNumber-error" aria-required="true">
+            <span id="license-hint" class="field-hint">
+              Don't know your license number?
+              <a href="https://www.op.nysed.gov/verification-search" target="_blank" rel="noopener noreferrer">Look it up on the NYS Office of Professions</a>
+            </span>
+            <span id="licenseNumber-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn-primary btn-submit" id="submit-btn">
+            Claim Your Free Lunch
+          </button>
+
+          <p class="privacy-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Your information is used only for recruitment outreach and gift card delivery. It is never sold.
+          </p>
+        </form>
+
+        <!-- Success State (hidden by default) -->
+        <div id="success-state" class="success-state" hidden>
+          <div class="success-check" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h2 tabindex="-1" id="success-heading">You're in!</h2>
+          <p class="success-message">Check your email on <strong>April 19th</strong> for your <strong>$20 Uber Eats gift card</strong>.</p>
+          <p class="success-next">A recruiter will also reach out about opportunities matching your specialty.</p>
+
+          <div class="share-prompt">
+            <p class="share-text">Know a colleague who'd want in?</p>
+            <button type="button" class="btn-share" id="share-btn">Share This Opportunity</button>
+            <div id="share-fallback" class="share-fallback" hidden>
+              <button type="button" class="btn-copy" id="copy-btn">Copy Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Already Submitted State (hidden by default) -->
+        <div id="already-submitted" class="success-state" hidden>
+          <div class="success-check" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h2 tabindex="-1">You've already signed up!</h2>
+          <p class="success-message">We have your information. Check your email on <strong>April 19th</strong> for your gift card.</p>
+          <div class="share-prompt">
+            <p class="share-text">Know a colleague who'd want in?</p>
+            <button type="button" class="btn-share" id="share-btn-2">Share This Opportunity</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section--white" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Who is eligible?</summary>
+          <div class="faq-answer">
+            <p>Any licensed Occupational Therapist, Physical Therapist, Speech-Language Pathologist, Licensed Clinical Social Worker, Licensed Mental Health Counselor, or Psychologist with a valid New York license number. Both new and existing providers are welcome.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>When will I get the gift card?</summary>
+          <div class="faq-answer">
+            <p>On April 19th, 2026, via email to the address you provide in the sign-up form.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What are the new NYCDOE contracts?</summary>
+          <div class="faq-answer">
+            <p>Comprehensive Resources has secured new contracts with the NYC Department of Education for related services. Sign up and a recruiter will share details matching your specialty and location preferences.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my information safe?</summary>
+          <div class="faq-answer">
+            <p>Yes. Your data is used only for recruitment outreach and gift card delivery. We never sell or share your personal information with third parties.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I find my NY license number?</summary>
+          <div class="faq-answer">
+            <p>Visit the <a href="https://www.op.nysed.gov/verification-search" target="_blank" rel="noopener noreferrer">NYS Office of Professions verification search</a> and search by your name. Your license number is 6 digits.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is there a deadline to sign up?</summary>
+          <div class="faq-answer">
+            <p>Yes — sign up before April 19th, 2026 to receive your gift card.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <picture>
+        <source srcset="assets/logo.webp" type="image/webp">
+        <img src="assets/logo.png" width="120" height="37" alt="Comprehensive Resources, Inc." class="footer-logo" loading="lazy">
+      </picture>
+      <p class="footer-tagline">Where Caring Counts!</p>
+      <p class="footer-contact">
+        <a href="tel:+17188595000">(718) 859-5000</a> &middot;
+        <a href="https://www.comprehensivenet.com" target="_blank" rel="noopener noreferrer">comprehensivenet.com</a>
+      </p>
+      <p class="footer-address">Brooklyn, NY &middot; Serving the NYC Metro Area Since 1985</p>
+    </div>
+  </footer>
+
+  <!-- ===== STICKY CTA BAR ===== -->
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <span class="sticky-cta-text">Free lunch for licensed NY providers</span>
+    <button class="btn-sm" onclick="document.getElementById('signup-form').scrollIntoView({behavior:'smooth',block:'center'})">Claim Yours</button>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+/*
+ * Comprehensive Resources, Inc. — Lunch Is On Us Landing Page
+ * Full stylesheet (loaded non-render-blocking after critical CSS)
+ *
+ * Critical CSS (reset, body, .hero, .btn-primary, .sticky-cta) lives in
+ * the inline <style> block in index.html. Do NOT redeclare those here.
+ *
+ * Aesthetic: "Authoritative Warmth" — professional healthcare brand,
+ * approachable but not startup-flashy.
+ *
+ * Brand tokens
+ *   --blue-action   : #384AD3
+ *   --navy-dark     : #131946
+ *   --navy-mid      : #25318D
+ *   --blue-accent   : #0088CB
+ *   --periwinkle    : #8F98E2
+ *   --lavender      : #B5BCF0
+ *   --error         : #C0392B
+ *   --success       : #27AE60
+ */
+
+/* ─────────────────────────────────────────────
+   CSS Custom Properties
+───────────────────────────────────────────── */
+:root {
+  --blue-action:   #384AD3;
+  --blue-action-d: #2B3BAD;
+  --navy-dark:     #131946;
+  --navy-mid:      #25318D;
+  --blue-accent:   #0088CB;
+  --periwinkle:    #8F98E2;
+  --lavender:      #B5BCF0;
+  --error:         #C0392B;
+  --success:       #27AE60;
+
+  --tint-bg:       rgba(181, 188, 240, 0.15);
+  --border-light:  #B5BCF0;
+  --border-input:  #D0D0D8;
+  --text-body:     #1a1a1a;
+  --text-muted:    #5a5a6e;
+  --text-subtle:   #888899;
+
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     16px;
+  --radius-pill:   100px;
+
+  --shadow-card:   0 2px 12px rgba(19, 25, 70, 0.08),
+                   0 1px 3px  rgba(19, 25, 70, 0.06);
+  --shadow-card-h: 0 8px 24px rgba(19, 25, 70, 0.13),
+                   0 2px 6px  rgba(19, 25, 70, 0.08);
+  --shadow-form:   0 4px 24px rgba(19, 25, 70, 0.10),
+                   0 1px 4px  rgba(19, 25, 70, 0.06);
+
+  --transition-fast: 0.15s ease;
+  --transition-mid:  0.25s ease;
+}
+
+/* ─────────────────────────────────────────────
+   Accessibility — visually hidden utility
+───────────────────────────────────────────── */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Global focus-visible ring
+───────────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─────────────────────────────────────────────
+   Container
+───────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ─────────────────────────────────────────────
+   Sections
+───────────────────────────────────────────── */
+.section {
+  padding-block: 48px;
+}
+
+.section--white {
+  background: #fff;
+}
+
+.section--tint {
+  background: var(--tint-bg);
+}
+
+/* ─────────────────────────────────────────────
+   Section headings
+───────────────────────────────────────────── */
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy-dark);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+/* When section-title has no sub following it, give it bottom margin */
+/* Spacing when title has no sub */
+.section-title + .cards,
+.section-title + .steps,
+.section-title + .badges,
+.section-title + .faq-list {
+  margin-top: 32px;
+}
+
+.section-title + .section-sub {
+  margin-top: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Value Prop Cards
+───────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-mid),
+              transform var(--transition-mid),
+              border-color var(--transition-mid);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-card-h);
+  transform: translateY(-2px);
+  border-color: var(--periwinkle);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  background: rgba(0, 136, 203, 0.08);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   How It Works — Steps
+───────────────────────────────────────────── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 32px;
+  position: relative;
+}
+
+/* Vertical timeline connector line */
+.steps::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 48px;
+  bottom: 48px;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--lavender) 0%,
+    var(--periwinkle) 50%,
+    var(--lavender) 100%
+  );
+  z-index: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 20px;
+  row-gap: 4px;
+  padding-block: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.step-number {
+  grid-row: 1 / 3;
+  grid-column: 1 / 2;
+  align-self: start;
+  width: 48px;
+  height: 48px;
+  background: var(--navy-dark);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(19, 25, 70, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+.step h3 {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  line-height: 1.3;
+  align-self: center;
+  margin: 0;
+}
+
+.step p {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ─────────────────────────────────────────────
+   Provider Type Badges
+───────────────────────────────────────────── */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(181, 188, 240, 0.25);
+  border: 1.5px solid var(--lavender);
+  color: var(--navy-mid);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  line-height: 1.3;
+  transition: background var(--transition-fast),
+              border-color var(--transition-fast);
+}
+
+.badge:hover {
+  background: rgba(181, 188, 240, 0.45);
+  border-color: var(--periwinkle);
+}
+
+/* ─────────────────────────────────────────────
+   Sign-Up Form Card
+───────────────────────────────────────────── */
+.form-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  box-shadow: var(--shadow-form);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient accent bar at top */
+.form-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--blue-accent) 0%,
+    var(--blue-action) 50%,
+    var(--periwinkle) 100%
+  );
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.form-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+/* ─────────────────────────────────────────────
+   Form Fields
+───────────────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.field-group:last-of-type {
+  margin-bottom: 24px;
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  line-height: 1.4;
+}
+
+input,
+select {
+  height: 52px;
+  width: 100%;
+  padding-inline: 14px;
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  color: var(--text-body);
+  background: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+  line-height: 1;
+}
+
+input::placeholder {
+  color: #aaaabc;
+}
+
+input:hover,
+select:hover {
+  border-color: var(--periwinkle);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--blue-action);
+  box-shadow: 0 0 0 3px rgba(56, 74, 211, 0.15);
+  outline: none;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: none; /* custom ring handled above */
+}
+
+/* Select chevron */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235a5a6e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-subtle);
+  line-height: 1.5;
+}
+
+.field-hint a {
+  color: var(--blue-action);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.field-hint a:hover {
+  color: var(--blue-action-d);
+}
+
+.field-hint a:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--error);
+  line-height: 1.4;
+  min-height: 1em; /* reserve space so layout doesn't jump */
+}
+
+/* Error state on input */
+.input--error {
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12) !important;
+}
+
+.required {
+  color: var(--error);
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+/* ─────────────────────────────────────────────
+   Submit Button
+───────────────────────────────────────────── */
+.btn-submit {
+  display: block;
+  width: 100%;
+  height: 60px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: var(--blue-action);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+  margin-bottom: 16px;
+}
+
+.btn-submit:hover {
+  background: var(--blue-action-d);
+  box-shadow: 0 6px 20px rgba(56, 74, 211, 0.35);
+}
+
+.btn-submit:active {
+  transform: translateY(1px);
+}
+
+.btn-submit:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 3px;
+}
+
+.btn-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Submission error message (injected by JS) */
+.submit-error {
+  font-size: 0.85rem;
+  color: var(--error);
+  text-align: center;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: var(--radius-sm);
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────
+   Privacy Note
+───────────────────────────────────────────── */
+.privacy-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-subtle);
+  line-height: 1.5;
+}
+
+.privacy-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--text-subtle);
+}
+
+/* ─────────────────────────────────────────────
+   Success State
+───────────────────────────────────────────── */
+.success-state {
+  text-align: center;
+  padding-block: 16px;
+}
+
+.success-check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(39, 174, 96, 0.10);
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  animation: successPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes successPop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  80%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.success-state h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.success-message {
+  font-size: 1rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+
+.success-next {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* ─────────────────────────────────────────────
+   Share Prompt
+───────────────────────────────────────────── */
+.share-prompt {
+  border-top: 1px solid rgba(181, 188, 240, 0.4);
+  padding-top: 24px;
+  margin-top: 8px;
+}
+
+.share-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--navy-dark);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              box-shadow var(--transition-fast);
+  margin-bottom: 8px;
+}
+
+.btn-share:hover {
+  background: var(--navy-mid);
+  box-shadow: 0 4px 12px rgba(19, 25, 70, 0.25);
+}
+
+.btn-share:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 2px;
+}
+
+.share-fallback {
+  margin-top: 8px;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--blue-action);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border: 1.5px solid var(--blue-action);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.btn-copy:hover {
+  background: var(--blue-action);
+  color: #fff;
+}
+
+.btn-copy:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────
+   FAQ Accordion
+───────────────────────────────────────────── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 32px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(181, 188, 240, 0.5);
+  box-shadow: var(--shadow-card);
+}
+
+.faq-item {
+  background: #fff;
+  border-bottom: 1px solid rgba(181, 188, 240, 0.4);
+  transition: background var(--transition-fast);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-item[open] {
+  background: rgba(181, 188, 240, 0.06);
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: var(--navy-dark);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--transition-fast),
+              background var(--transition-fast);
+  position: relative;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron via pseudo-element */
+.faq-item summary::after {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238F98E2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.faq-item summary:hover {
+  color: var(--blue-action);
+  background: rgba(181, 188, 240, 0.1);
+}
+
+.faq-item summary:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.faq-answer {
+  padding: 0 20px 18px;
+  animation: faqSlideDown 0.25s ease-out forwards;
+  overflow: hidden;
+}
+
+@keyframes faqSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.faq-answer p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.faq-answer a {
+  color: var(--blue-action);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.faq-answer a:hover {
+  color: var(--blue-action-d);
+}
+
+.faq-answer a:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────────
+   Footer
+───────────────────────────────────────────── */
+.footer {
+  background: var(--navy-dark);
+  color: rgba(255, 255, 255, 0.85);
+  padding-block: 48px;
+  padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+
+.footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 4px;
+  opacity: 0.92;
+}
+
+.footer-tagline {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--periwinkle);
+  font-weight: 500;
+}
+
+.footer-contact {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-contact a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(143, 152, 226, 0.4);
+  transition: color var(--transition-fast),
+              border-color var(--transition-fast);
+  padding-bottom: 1px;
+}
+
+.footer-contact a:hover {
+  color: #fff;
+  border-color: var(--periwinkle);
+}
+
+.footer-contact a:focus-visible {
+  outline: 3px solid var(--periwinkle);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.footer-address {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────
+   Responsive — Tablet (640px+)
+───────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 40px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section-title {
+    font-size: 2.25rem;
+  }
+
+  /* Two-column cards on tablet */
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* Third card spans full width if odd number */
+  .cards .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    max-width: 50%;
+    margin-inline: auto;
+  }
+
+  .form-card {
+    padding: 40px 40px;
+  }
+
+  .form-title {
+    font-size: 1.75rem;
+  }
+
+  /* Steps go horizontal on tablet */
+  .steps {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Remove vertical line */
+  .steps::before {
+    display: none;
+  }
+
+  /* Horizontal connector between steps */
+  .steps::after {
+    content: none; /* handled via step separators */
+  }
+
+  .step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+    grid-template-columns: unset;
+    grid-template-rows: unset;
+  }
+
+  /* Horizontal line between steps */
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 23px; /* center of 48px circle */
+    right: -8px;
+    width: calc(16px + 16px); /* gap coverage */
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--lavender) 0%,
+      var(--periwinkle) 100%
+    );
+    z-index: 0;
+  }
+
+  .step-number {
+    grid-row: unset;
+    grid-column: unset;
+    margin-bottom: 16px;
+    align-self: auto;
+  }
+
+  .step h3 {
+    grid-column: unset;
+    grid-row: unset;
+    align-self: auto;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .step p {
+    grid-column: unset;
+    grid-row: unset;
+    text-align: center;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Responsive — Desktop (1024px+)
+───────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  /* Hero h1 already inherits critical inline style;
+     bump it up here for large screens */
+  .hero h1 {
+    font-size: 3.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Remove override from tablet breakpoint */
+  .cards .card:last-child:nth-child(odd) {
+    grid-column: unset;
+    max-width: unset;
+    margin-inline: unset;
+  }
+
+  .form-card {
+    padding: 48px 56px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   Reduced-motion overrides
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer {
+    animation: none;
+  }
+
+  .success-check {
+    animation: none;
+  }
+
+  .card {
+    transition: none;
+  }
+}
