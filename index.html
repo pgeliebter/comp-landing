@@ -18,21 +18,11 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'DM Sans', -apple-system, sans-serif;
-      background: #08080c;
-      color: #e2e2e8;
+      background: #ffffff;
+      color: #1a1a2e;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-    }
-
-    /* Noise texture overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
     }
 
     .hero {
@@ -45,35 +35,35 @@
       text-align: center;
       padding: 80px 20px 60px;
       overflow: hidden;
-      background: #08080c;
+      background: #f8fafb;
     }
 
-    /* Mesh gradient blobs */
+    /* Mesh gradient blobs — soft pastels for light mode */
     .hero-blob {
       position: absolute;
       border-radius: 50%;
       filter: blur(120px);
-      opacity: 0.4;
+      opacity: 0.5;
       animation: blobFloat 20s ease-in-out infinite;
     }
     .hero-blob--1 {
       width: 600px; height: 600px;
-      background: radial-gradient(circle, #00d4aa 0%, transparent 70%);
+      background: radial-gradient(circle, #a0f0d8 0%, transparent 70%);
       top: -20%; right: -15%;
       animation-delay: 0s;
     }
     .hero-blob--2 {
       width: 500px; height: 500px;
-      background: radial-gradient(circle, #384AD3 0%, transparent 70%);
+      background: radial-gradient(circle, #b8c4ff 0%, transparent 70%);
       bottom: -10%; left: -10%;
       animation-delay: -7s;
     }
     .hero-blob--3 {
       width: 300px; height: 300px;
-      background: radial-gradient(circle, #ff6b35 0%, transparent 70%);
+      background: radial-gradient(circle, #ffd4b8 0%, transparent 70%);
       top: 30%; left: 20%;
       animation-delay: -14s;
-      opacity: 0.2;
+      opacity: 0.4;
     }
     @keyframes blobFloat {
       0%, 100% { transform: translate(0, 0) scale(1); }
@@ -86,8 +76,8 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
       background-size: 60px 60px;
       mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
       -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
@@ -126,7 +116,7 @@
       font-family: 'Outfit', sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
-      color: rgba(255,255,255,0.6);
+      color: #5a5a7a;
       letter-spacing: 0.02em;
     }
 
@@ -134,9 +124,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0, 212, 170, 0.1);
-      border: 1px solid rgba(0, 212, 170, 0.3);
-      color: #00d4aa;
+      background: rgba(0, 166, 133, 0.08);
+      border: 1px solid rgba(0, 166, 133, 0.25);
+      color: #00a685;
       font-size: 0.8rem;
       font-weight: 600;
       padding: 8px 20px;
@@ -147,7 +137,7 @@
     .hero-pill::before {
       content: '';
       width: 8px; height: 8px;
-      background: #00d4aa;
+      background: #00a685;
       border-radius: 50%;
       animation: dotPulse 2s ease-in-out infinite;
     }
@@ -163,11 +153,11 @@
       line-height: 1.0;
       letter-spacing: -0.03em;
       margin-bottom: 24px;
-      color: #fff;
+      color: #0f1235;
     }
     .hero h1 em {
       font-style: normal;
-      background: linear-gradient(135deg, #00d4aa 0%, #00b4d8 50%, #384AD3 100%);
+      background: linear-gradient(135deg, #00a685 0%, #0088cb 50%, #384AD3 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -175,13 +165,13 @@
 
     .hero-sub {
       font-size: 1.15rem;
-      color: rgba(255,255,255,0.55);
+      color: #5a5a7a;
       max-width: 480px;
       margin: 0 auto 40px;
       line-height: 1.7;
     }
     .hero-sub strong {
-      color: #fff;
+      color: #1a1a2e;
       font-weight: 600;
     }
 
@@ -198,8 +188,8 @@
       justify-content: center;
       gap: 8px;
       position: relative;
-      background: #00d4aa;
-      color: #08080c;
+      background: #00a685;
+      color: #fff;
       font-family: 'Outfit', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
@@ -214,21 +204,21 @@
       letter-spacing: -0.01em;
     }
     .btn-primary:hover {
-      background: #00eabb;
+      background: #00bd96;
       transform: translateY(-2px);
-      box-shadow: 0 8px 40px rgba(0, 212, 170, 0.35);
+      box-shadow: 0 8px 40px rgba(0, 166, 133, 0.3);
     }
     .btn-primary:active { transform: translateY(0); }
-    .btn-primary:focus-visible { outline: 2px solid #00d4aa; outline-offset: 3px; }
+    .btn-primary:focus-visible { outline: 2px solid #00a685; outline-offset: 3px; }
     .btn-primary svg { transition: transform 0.2s; }
     .btn-primary:hover svg { transform: translateX(3px); }
 
     .hero-date {
       font-size: 0.85rem;
-      color: rgba(255,255,255,0.35);
+      color: #8a8aa0;
     }
     .hero-date strong {
-      color: #ff6b35;
+      color: #e85d2a;
       font-weight: 600;
     }
 
@@ -238,10 +228,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(8, 8, 12, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid rgba(255,255,255,0.06);
+      border-top: 1px solid rgba(0,0,0,0.08);
       padding: 12px 20px;
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
       z-index: 100;
@@ -253,10 +243,10 @@
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
     .sticky-cta.visible { transform: translateY(0); opacity: 1; }
-    .sticky-cta-text { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 500; flex: 1; margin-right: 12px; }
+    .sticky-cta-text { color: #5a5a7a; font-size: 0.8rem; font-weight: 500; flex: 1; margin-right: 12px; }
     .sticky-cta .btn-sm {
-      background: #00d4aa;
-      color: #08080c;
+      background: #00a685;
+      color: #fff;
       font-family: 'Outfit', sans-serif;
       font-size: 0.85rem;
       font-weight: 700;
@@ -266,7 +256,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .sticky-cta .btn-sm:hover { background: #00eabb; }
+    .sticky-cta .btn-sm:hover { background: #00bd96; }
   </style>
 
   <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -290,11 +280,11 @@
         <span class="hero-logo-text">Comprehensive Resources</span>
       </div>
 
-      <div><span class="hero-pill">New NYCDOE Contracts Available</span></div>
+      <div><span class="hero-pill">We're Celebrating New NYCDOE Contracts</span></div>
 
       <h1><em>Lunch Is<br>On Us!</em></h1>
 
-      <p class="hero-sub">Sign up as a licensed provider and we'll email you a <strong>$20 Uber Eats gift card</strong> on April 19th.</p>
+      <p class="hero-sub">We just landed new contracts with the NYC Department of Education &mdash; and we're celebrating by treating every provider who signs up to lunch. Get a <strong>$20 Uber Eats gift card</strong> on us!</p>
 
       <div class="hero-actions">
         <a href="#signup-form" class="btn-primary" id="hero-cta">
@@ -424,9 +414,9 @@
     <div class="container">
       <div class="form-layout">
         <div class="form-intro" data-animate>
-          <span class="section-tag">Limited Offer</span>
+          <span class="section-tag">Celebrate With Us</span>
           <h2 class="section-title">Get your free lunch</h2>
-          <p class="form-intro-text">Complete this quick form and we'll email your $20 Uber Eats gift card on April 19th. A recruiter will also reach out about matching opportunities.</p>
+          <p class="form-intro-text">We're so excited about our new NYCDOE contracts that we're buying lunch for every provider who joins us. Fill out this quick form and we'll email your $20 Uber Eats gift card on April 19th.</p>
           <div class="form-trust">
             <div class="form-trust-item">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -586,7 +576,7 @@
         <details class="faq-item">
           <summary>What are the new NYCDOE contracts?</summary>
           <div class="faq-answer">
-            <p>Comprehensive Resources has secured new contracts with the NYC Department of Education for related services. Sign up and a recruiter will share details matching your specialty and location.</p>
+            <p>Comprehensive Resources has secured exciting new contracts with the NYC Department of Education for related services &mdash; and we're celebrating by treating providers to lunch! Sign up and a recruiter will share contract details matching your specialty and location.</p>
           </div>
         </details>
         <details class="faq-item">
