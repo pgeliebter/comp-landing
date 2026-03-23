@@ -852,7 +852,17 @@ select {
 .footer-legal {
   font-size: 0.75rem;
   color: #aab0c0;
+  margin-bottom: 8px;
 }
+
+.footer-privacy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: #aab0c0;
+}
+.footer-privacy svg { flex-shrink: 0; }
 
 /* ─── Responsive: Tablet+ ─── */
 @media (min-width: 640px) {
