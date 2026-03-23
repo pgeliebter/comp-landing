@@ -17,7 +17,7 @@ let formState = STATE_IDLE;
 /* ============================================================
    2. WEBHOOK CONFIGURATION
    ============================================================ */
-const WEBHOOK_URL = 'https://YOUR_WEBHOOK_URL_HERE';
+const WEBHOOK_URL = window.__CRI_CONFIG__?.webhookUrl || 'https://YOUR_WEBHOOK_URL_HERE';
 
 // Enforce HTTPS in production (allow localhost for dev)
 if (

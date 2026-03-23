@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: comp-landing
+    runtime: static
+    buildCommand: |
+      if [ -n "$WEBHOOK_URL" ]; then
+        sed -i "s|https://YOUR_WEBHOOK_URL_HERE|$WEBHOOK_URL|g" config.js
+      fi
+    staticPublishPath: .
+    envVars:
+      - key: WEBHOOK_URL
+        sync: false
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
