@@ -9,127 +9,266 @@
   <meta property="og:description" content="Sign up as a licensed provider and get a $20 Uber Eats gift card on April 19th.">
   <meta property="og:type" content="website">
 
-  <!-- Critical CSS: hero + header + sticky bar for fast first paint -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-      color: #1e1e2f;
-      line-height: 1.65;
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: #08080c;
+      color: #e2e2e8;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
+    /* Noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
     .hero {
-      background: #131946;
-      color: #fff;
-      text-align: center;
-      padding: 56px 20px 64px;
       position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px 60px;
       overflow: hidden;
+      background: #08080c;
+    }
+
+    /* Mesh gradient blobs */
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.4;
+      animation: blobFloat 20s ease-in-out infinite;
+    }
+    .hero-blob--1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #00d4aa 0%, transparent 70%);
+      top: -20%; right: -15%;
+      animation-delay: 0s;
+    }
+    .hero-blob--2 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, #384AD3 0%, transparent 70%);
+      bottom: -10%; left: -10%;
+      animation-delay: -7s;
+    }
+    .hero-blob--3 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #ff6b35 0%, transparent 70%);
+      top: 30%; left: 20%;
+      animation-delay: -14s;
+      opacity: 0.2;
+    }
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Grid lines */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
     }
     .hero-content > * {
       opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.6s ease-out forwards;
+      transform: translateY(24px);
+      animation: heroReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    .hero-content > *:nth-child(1) { animation-delay: 0ms; }
-    .hero-content > *:nth-child(2) { animation-delay: 80ms; }
-    .hero-content > *:nth-child(3) { animation-delay: 160ms; }
-    .hero-content > *:nth-child(4) { animation-delay: 240ms; }
-    .hero-content > *:nth-child(5) { animation-delay: 320ms; }
-    .hero-content > *:nth-child(6) { animation-delay: 400ms; }
-    .hero-content > *:nth-child(7) { animation-delay: 480ms; }
-    @keyframes fadeUp {
+    .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+    .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+    .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+    .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+    .hero-content > *:nth-child(6) { animation-delay: 0.6s; }
+    .hero-content > *:nth-child(7) { animation-delay: 0.7s; }
+
+    @keyframes heroReveal {
       to { opacity: 1; transform: translateY(0); }
     }
-    .hero-logo { width: 160px; height: auto; margin-bottom: 8px; }
-    .hero-tagline {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #8F98E2;
-      margin-bottom: 20px;
+
+    .hero-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
     }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(0, 136, 203, 0.2);
-      border: 1px solid rgba(0, 136, 203, 0.5);
-      color: #0088CB;
-      font-size: 0.75rem;
+    .hero-logo { width: 44px; height: auto; border-radius: 8px; }
+    .hero-logo-text {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 6px 16px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: #00d4aa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 20px;
       border-radius: 100px;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
-    }
-    .hero-sub {
-      font-size: 1.05rem;
-      color: #B5BCF0;
-      max-width: 520px;
-      margin: 0 auto 28px;
-      line-height: 1.5;
-    }
-    .btn-primary {
-      display: inline-block;
-      background: #384AD3;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
+      margin-bottom: 32px;
       letter-spacing: 0.03em;
-      padding: 16px 32px;
+    }
+    .hero-pill::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: #00d4aa;
+      border-radius: 50%;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #00d4aa 0%, #00b4d8 50%, #384AD3 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .hero-sub strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      background: #00d4aa;
+      color: #08080c;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 18px 40px;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
       cursor: pointer;
       text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
+      letter-spacing: -0.01em;
     }
-    .btn-primary:hover { background: #2B3BAD; box-shadow: 0 6px 20px rgba(56, 74, 211, 0.4); }
-    .btn-primary:active { transform: translateY(1px); }
-    .btn-primary:focus-visible { outline: 3px solid #8F98E2; outline-offset: 2px; }
+    .btn-primary:hover {
+      background: #00eabb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px rgba(0, 212, 170, 0.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:focus-visible { outline: 2px solid #00d4aa; outline-offset: 3px; }
+    .btn-primary svg { transition: transform 0.2s; }
+    .btn-primary:hover svg { transform: translateX(3px); }
+
+    .hero-date {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .hero-date strong {
+      color: #ff6b35;
+      font-weight: 600;
+    }
+
+    /* Sticky CTA */
     .sticky-cta {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #131946;
+      background: rgba(8, 8, 12, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255,255,255,0.06);
       padding: 12px 20px;
       padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      box-shadow: 0 -4px 20px rgba(19, 25, 70, 0.3);
       z-index: 100;
       display: flex;
       align-items: center;
       justify-content: space-between;
       transform: translateY(100%);
       opacity: 0;
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
     .sticky-cta.visible { transform: translateY(0); opacity: 1; }
-    .sticky-cta-text { color: #fff; font-size: 0.8rem; font-weight: 500; flex: 1; margin-right: 12px; }
+    .sticky-cta-text { color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 500; flex: 1; margin-right: 12px; }
     .sticky-cta .btn-sm {
-      background: #384AD3;
-      color: #fff;
-      font-size: 0.9rem;
+      background: #00d4aa;
+      color: #08080c;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 12px 20px;
+      padding: 10px 20px;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
     }
-    .sticky-cta .btn-sm:hover { background: #2B3BAD; }
+    .sticky-cta .btn-sm:hover { background: #00eabb; }
   </style>
 
-  <!-- Full stylesheet (non-render-blocking) -->
   <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="styles.css"></noscript>
 </head>
@@ -137,50 +276,81 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
-    <div class="hero-dot-grid" aria-hidden="true"></div>
-    <div class="hero-gradient-bg" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--3" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+
     <div class="hero-content">
-      <picture>
-        <source srcset="assets/logo.webp" type="image/webp">
-        <img src="assets/logo.png" width="160" height="49" alt="Comprehensive Resources, Inc." class="hero-logo" loading="eager" fetchpriority="high">
-      </picture>
-      <p class="hero-tagline">Where Caring Counts!</p>
-      <div><span class="hero-badge">New NYCDOE Contracts</span></div>
-      <h1>Lunch Is On Us!</h1>
-      <p class="hero-sub">Sign up as a licensed provider and we'll email you a <strong>$20 Uber Eats gift card</strong> on April 19th.</p>
-      <div class="hero-date-badge" aria-label="Gift card delivery date: April 19th">
-        <span class="hero-date-label">Mark Your Calendar</span>
-        <span class="hero-date-value">April 19th</span>
+      <div class="hero-logo-wrap">
+        <picture>
+          <source srcset="assets/logo.webp" type="image/webp">
+          <img src="assets/logo.png" width="44" height="44" alt="Comprehensive Resources, Inc." class="hero-logo" loading="eager" fetchpriority="high">
+        </picture>
+        <span class="hero-logo-text">Comprehensive Resources</span>
       </div>
-      <div class="hero-cta-wrap">
-        <a href="#signup-form" class="btn-primary" id="hero-cta">Claim Your Free Lunch</a>
-        <div class="hero-cta-pulse" aria-hidden="true"></div>
+
+      <div><span class="hero-pill">New NYCDOE Contracts Available</span></div>
+
+      <h1><em>Lunch Is<br>On Us!</em></h1>
+
+      <p class="hero-sub">Sign up as a licensed provider and we'll email you a <strong>$20 Uber Eats gift card</strong> on April 19th.</p>
+
+      <div class="hero-actions">
+        <a href="#signup-form" class="btn-primary" id="hero-cta">
+          Claim Your Free Lunch
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <p class="hero-date">Gift cards sent <strong>April 19th, 2026</strong></p>
       </div>
     </div>
   </section>
 
+  <!-- ===== SOCIAL PROOF BAR ===== -->
+  <div class="proof-bar" data-animate>
+    <div class="proof-bar-inner">
+      <div class="proof-stat">
+        <span class="proof-number">40+</span>
+        <span class="proof-label">Years in NYC Healthcare</span>
+      </div>
+      <div class="proof-divider" aria-hidden="true"></div>
+      <div class="proof-stat">
+        <span class="proof-number">6</span>
+        <span class="proof-label">Provider Disciplines</span>
+      </div>
+      <div class="proof-divider" aria-hidden="true"></div>
+      <div class="proof-stat">
+        <span class="proof-number">NYC</span>
+        <span class="proof-label">Metro Area Coverage</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== VALUE PROP ===== -->
-  <section class="section section--white" id="value-prop">
+  <section class="section" id="value-prop">
     <div class="container">
-      <h2 class="section-title" data-animate>Why Join Comprehensive Resources?</h2>
+      <div class="section-header" data-animate>
+        <span class="section-tag">Why Comprehensive</span>
+        <h2 class="section-title">Built for providers<br>who care</h2>
+      </div>
       <div class="cards">
         <div class="card" data-animate>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="card-icon card-icon--teal" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3>Flexible Placements</h3>
           <p>Work with NYC schools, preschools, hospitals, and rehab centers on your schedule.</p>
         </div>
         <div class="card" data-animate>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <div class="card-icon card-icon--blue" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
           <h3>40 Years of Trust</h3>
           <p>Since 1985, we've matched thousands of providers with rewarding opportunities across the NYC metro area.</p>
         </div>
         <div class="card" data-animate>
-          <div class="card-icon" aria-hidden="true">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <div class="card-icon card-icon--orange" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
           </div>
           <h3>CEU Support</h3>
           <p>Access continuing education through the Comprehensive Network to keep your credentials current.</p>
@@ -190,162 +360,203 @@
   </section>
 
   <!-- ===== HOW IT WORKS ===== -->
-  <section class="section section--tint" id="how-it-works">
+  <section class="section section--alt" id="how-it-works">
     <div class="container">
-      <h2 class="section-title" data-animate>How It Works</h2>
+      <div class="section-header" data-animate>
+        <span class="section-tag">3 Simple Steps</span>
+        <h2 class="section-title">How it works</h2>
+      </div>
       <div class="steps">
         <div class="step" data-animate>
-          <div class="step-number" aria-hidden="true">1</div>
+          <div class="step-num">01</div>
           <h3>Sign Up</h3>
           <p>Fill out the quick form below with your info and NY license number.</p>
         </div>
+        <div class="step-connector" aria-hidden="true" data-animate></div>
         <div class="step" data-animate>
-          <div class="step-number" aria-hidden="true">2</div>
+          <div class="step-num">02</div>
           <h3>Get Matched</h3>
-          <p>A recruiter will reach out about opportunities matching your specialty and location.</p>
+          <p>A recruiter reaches out about opportunities matching your specialty.</p>
         </div>
+        <div class="step-connector" aria-hidden="true" data-animate></div>
         <div class="step" data-animate>
-          <div class="step-number" aria-hidden="true">3</div>
-          <h3>Enjoy Lunch On Us</h3>
-          <p>We'll email your $20 Uber Eats gift card on April 19th. Bon appetit!</p>
+          <div class="step-num">03</div>
+          <h3>Enjoy Lunch</h3>
+          <p>We email your $20 Uber Eats gift card on April 19th. Bon appetit!</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== PROVIDER TYPES ===== -->
-  <section class="section section--white" id="provider-types">
+  <section class="section" id="provider-types">
     <div class="container">
-      <h2 class="section-title" data-animate>Who's Eligible</h2>
-      <p class="section-sub" data-animate>Licensed New York providers in these disciplines:</p>
-      <div class="badges">
-        <span class="badge" data-animate>Occupational Therapist (OT)</span>
-        <span class="badge" data-animate>Physical Therapist (PT)</span>
-        <span class="badge" data-animate>Speech-Language Pathologist (SLP)</span>
-        <span class="badge" data-animate>Licensed Clinical Social Worker (LCSW)</span>
-        <span class="badge" data-animate>Licensed Mental Health Counselor (LMHC)</span>
-        <span class="badge" data-animate>Psychologist</span>
+      <div class="section-header" data-animate>
+        <span class="section-tag">Eligibility</span>
+        <h2 class="section-title">Licensed NY providers<br>in these disciplines</h2>
+      </div>
+      <div class="badges" data-animate>
+        <span class="badge">OT</span>
+        <span class="badge">PT</span>
+        <span class="badge">SLP</span>
+        <span class="badge">LCSW</span>
+        <span class="badge">LMHC</span>
+        <span class="badge">Psych</span>
+      </div>
+      <div class="badges-full" data-animate>
+        <span>Occupational Therapist</span>
+        <span class="badges-dot" aria-hidden="true"></span>
+        <span>Physical Therapist</span>
+        <span class="badges-dot" aria-hidden="true"></span>
+        <span>Speech-Language Pathologist</span>
+        <span class="badges-dot" aria-hidden="true"></span>
+        <span>Licensed Clinical Social Worker</span>
+        <span class="badges-dot" aria-hidden="true"></span>
+        <span>Licensed Mental Health Counselor</span>
+        <span class="badges-dot" aria-hidden="true"></span>
+        <span>Psychologist</span>
       </div>
     </div>
   </section>
 
   <!-- ===== SIGN-UP FORM ===== -->
-  <section class="section section--tint" id="signup-section">
+  <section class="section section--form" id="signup-section">
     <div class="container">
-      <div class="form-card" id="form-card" data-animate>
-        <h2 class="form-title">Sign Up &mdash; Get Your Free Lunch</h2>
-        <p class="form-sub">April 19th, 2026 &middot; Licensed NY providers</p>
-
-        <form id="signup-form" novalidate>
-          <!-- Honeypot -->
-          <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
-            <label for="website">Website</label>
-            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-          </div>
-
-          <div class="field-group">
-            <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="firstName" name="firstName" autocomplete="given-name" required minlength="2"
-                   aria-describedby="firstName-error" aria-required="true">
-            <span id="firstName-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="lastName" name="lastName" autocomplete="family-name" required minlength="2"
-                   aria-describedby="lastName-error" aria-required="true">
-            <span id="lastName-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
-            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required
-                   aria-describedby="email-error" aria-required="true">
-            <span id="email-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="phone">Phone Number <span class="required" aria-hidden="true">*</span></label>
-            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required
-                   placeholder="(555) 555-5555"
-                   aria-describedby="phone-hint phone-error" aria-required="true">
-            <span id="phone-hint" class="field-hint">We'll use this to follow up about opportunities in your area.</span>
-            <span id="phone-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="zip">Current Zip Code <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
-                   pattern="[0-9]{5}" maxlength="5" required
-                   aria-describedby="zip-error" aria-required="true">
-            <span id="zip-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="providerType">Provider Type <span class="required" aria-hidden="true">*</span></label>
-            <select id="providerType" name="providerType" required
-                    aria-describedby="providerType-error" aria-required="true">
-              <option value="">Select your discipline...</option>
-              <option value="OT">Occupational Therapist (OT)</option>
-              <option value="PT">Physical Therapist (PT)</option>
-              <option value="SLP">Speech-Language Pathologist (SLP)</option>
-              <option value="LCSW">Licensed Clinical Social Worker (LCSW)</option>
-              <option value="LMHC">Licensed Mental Health Counselor (LMHC)</option>
-              <option value="Psych">Psychologist</option>
-            </select>
-            <span id="providerType-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <label for="licenseNumber">NY License Number <span class="required" aria-hidden="true">*</span></label>
-            <input type="text" id="licenseNumber" name="licenseNumber" inputmode="numeric"
-                   pattern="[0-9]{6}" maxlength="6" required
-                   aria-describedby="license-hint licenseNumber-error" aria-required="true">
-            <span id="license-hint" class="field-hint">
-              Don't know your license number?
-              <a href="https://www.op.nysed.gov/verification-search" target="_blank" rel="noopener noreferrer">Look it up on the NYS Office of Professions</a>
-            </span>
-            <span id="licenseNumber-error" class="field-error" aria-live="polite"></span>
-          </div>
-
-          <button type="submit" class="btn-primary btn-submit" id="submit-btn">
-            <span class="btn-submit-text">Claim Your Free Lunch</span>
-          </button>
-
-          <p class="privacy-note">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            Your information is used only for recruitment outreach and gift card delivery. It is never sold.
-          </p>
-        </form>
-
-        <!-- Success State (hidden by default) -->
-        <div id="success-state" class="success-state" hidden>
-          <div class="success-check" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <h2 tabindex="-1" id="success-heading">You're in!</h2>
-          <p class="success-message">Check your email on <strong>April 19th</strong> for your <strong>$20 Uber Eats gift card</strong>.</p>
-          <p class="success-next">A recruiter will also reach out about opportunities matching your specialty.</p>
-
-          <div class="share-prompt">
-            <p class="share-text">Know a colleague who'd want in?</p>
-            <button type="button" class="btn-share" id="share-btn">Share This Opportunity</button>
-            <div id="share-fallback" class="share-fallback" hidden>
-              <button type="button" class="btn-copy" id="copy-btn">Copy Link</button>
+      <div class="form-layout">
+        <div class="form-intro" data-animate>
+          <span class="section-tag">Limited Offer</span>
+          <h2 class="section-title">Get your free lunch</h2>
+          <p class="form-intro-text">Complete this quick form and we'll email your $20 Uber Eats gift card on April 19th. A recruiter will also reach out about matching opportunities.</p>
+          <div class="form-trust">
+            <div class="form-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>No commitment required</span>
+            </div>
+            <div class="form-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Data never sold</span>
+            </div>
+            <div class="form-trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Gift card sent April 19th</span>
             </div>
           </div>
         </div>
 
-        <!-- Already Submitted State (hidden by default) -->
-        <div id="already-submitted" class="success-state" hidden>
-          <div class="success-check" aria-hidden="true">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0088CB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div class="form-card" id="form-card" data-animate>
+          <form id="signup-form" novalidate>
+            <!-- Honeypot -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="firstName">First Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="firstName" name="firstName" autocomplete="given-name" required minlength="2"
+                       aria-describedby="firstName-error" aria-required="true">
+                <span id="firstName-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field-group">
+                <label for="lastName">Last Name <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="lastName" name="lastName" autocomplete="family-name" required minlength="2"
+                       aria-describedby="lastName-error" aria-required="true">
+                <span id="lastName-error" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required
+                     aria-describedby="email-error" aria-required="true">
+              <span id="email-error" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="phone">Phone <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required
+                       placeholder="(555) 555-5555"
+                       aria-describedby="phone-hint phone-error" aria-required="true">
+                <span id="phone-hint" class="field-hint">For follow-up about opportunities.</span>
+                <span id="phone-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field-group">
+                <label for="zip">Zip Code <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric"
+                       pattern="[0-9]{5}" maxlength="5" required
+                       aria-describedby="zip-error" aria-required="true">
+                <span id="zip-error" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field-group">
+                <label for="providerType">Provider Type <span class="required" aria-hidden="true">*</span></label>
+                <select id="providerType" name="providerType" required
+                        aria-describedby="providerType-error" aria-required="true">
+                  <option value="">Select discipline...</option>
+                  <option value="OT">Occupational Therapist (OT)</option>
+                  <option value="PT">Physical Therapist (PT)</option>
+                  <option value="SLP">Speech-Language Pathologist (SLP)</option>
+                  <option value="LCSW">Licensed Clinical Social Worker (LCSW)</option>
+                  <option value="LMHC">Licensed Mental Health Counselor (LMHC)</option>
+                  <option value="Psych">Psychologist</option>
+                </select>
+                <span id="providerType-error" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="field-group">
+                <label for="licenseNumber">NY License # <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="licenseNumber" name="licenseNumber" inputmode="numeric"
+                       pattern="[0-9]{6}" maxlength="6" required placeholder="6 digits"
+                       aria-describedby="license-hint licenseNumber-error" aria-required="true">
+                <span id="license-hint" class="field-hint">
+                  <a href="https://www.op.nysed.gov/verification-search" target="_blank" rel="noopener noreferrer">Look up your license</a>
+                </span>
+                <span id="licenseNumber-error" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-submit" id="submit-btn">
+              <span class="btn-submit-text">Claim Your Free Lunch</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+
+            <p class="privacy-note">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Your information is never sold. Used only for recruitment &amp; gift card delivery.
+            </p>
+          </form>
+
+          <!-- Success State -->
+          <div id="success-state" class="success-state" hidden>
+            <div class="success-check" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2 tabindex="-1" id="success-heading">You're in!</h2>
+            <p class="success-message">Check your email on <strong>April 19th</strong> for your <strong>$20 Uber Eats gift card</strong>.</p>
+            <p class="success-next">A recruiter will also reach out about opportunities matching your specialty.</p>
+            <div class="share-prompt">
+              <p class="share-text">Know a colleague who'd want in?</p>
+              <button type="button" class="btn-share" id="share-btn">Share This Opportunity</button>
+              <div id="share-fallback" class="share-fallback" hidden>
+                <button type="button" class="btn-copy" id="copy-btn">Copy Link</button>
+              </div>
+            </div>
           </div>
-          <h2 tabindex="-1">You've already signed up!</h2>
-          <p class="success-message">We have your information. Check your email on <strong>April 19th</strong> for your gift card.</p>
-          <div class="share-prompt">
-            <p class="share-text">Know a colleague who'd want in?</p>
-            <button type="button" class="btn-share" id="share-btn-2">Share This Opportunity</button>
+
+          <!-- Already Submitted -->
+          <div id="already-submitted" class="success-state" hidden>
+            <div class="success-check" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h2 tabindex="-1">You've already signed up!</h2>
+            <p class="success-message">We have your information. Check your email on <strong>April 19th</strong> for your gift card.</p>
+            <div class="share-prompt">
+              <p class="share-text">Know a colleague who'd want in?</p>
+              <button type="button" class="btn-share" id="share-btn-2">Share This Opportunity</button>
+            </div>
           </div>
         </div>
       </div>
@@ -353,42 +564,45 @@
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section class="section section--white" id="faq">
+  <section class="section section--alt" id="faq">
     <div class="container">
-      <h2 class="section-title" data-animate>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <details class="faq-item" data-animate>
+      <div class="section-header" data-animate>
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Common questions</h2>
+      </div>
+      <div class="faq-list" data-animate>
+        <details class="faq-item">
           <summary>Who is eligible?</summary>
           <div class="faq-answer">
-            <p>Any licensed Occupational Therapist, Physical Therapist, Speech-Language Pathologist, Licensed Clinical Social Worker, Licensed Mental Health Counselor, or Psychologist with a valid New York license number. Both new and existing providers are welcome.</p>
+            <p>Any licensed OT, PT, SLP, LCSW, LMHC, or Psychologist with a valid New York license number. Both new and existing providers are welcome.</p>
           </div>
         </details>
-        <details class="faq-item" data-animate>
+        <details class="faq-item">
           <summary>When will I get the gift card?</summary>
           <div class="faq-answer">
             <p>On April 19th, 2026, via email to the address you provide in the sign-up form.</p>
           </div>
         </details>
-        <details class="faq-item" data-animate>
+        <details class="faq-item">
           <summary>What are the new NYCDOE contracts?</summary>
           <div class="faq-answer">
-            <p>Comprehensive Resources has secured new contracts with the NYC Department of Education for related services. Sign up and a recruiter will share details matching your specialty and location preferences.</p>
+            <p>Comprehensive Resources has secured new contracts with the NYC Department of Education for related services. Sign up and a recruiter will share details matching your specialty and location.</p>
           </div>
         </details>
-        <details class="faq-item" data-animate>
+        <details class="faq-item">
           <summary>Is my information safe?</summary>
           <div class="faq-answer">
-            <p>Yes. Your data is used only for recruitment outreach and gift card delivery. We never sell or share your personal information with third parties.</p>
+            <p>Yes. Your data is used only for recruitment outreach and gift card delivery. We never sell or share your personal information.</p>
           </div>
         </details>
-        <details class="faq-item" data-animate>
+        <details class="faq-item">
           <summary>How do I find my NY license number?</summary>
           <div class="faq-answer">
             <p>Visit the <a href="https://www.op.nysed.gov/verification-search" target="_blank" rel="noopener noreferrer">NYS Office of Professions verification search</a> and search by your name. Your license number is 6 digits.</p>
           </div>
         </details>
-        <details class="faq-item" data-animate>
-          <summary>Is there a deadline to sign up?</summary>
+        <details class="faq-item">
+          <summary>Is there a deadline?</summary>
           <div class="faq-answer">
             <p>Yes — sign up before April 19th, 2026 to receive your gift card.</p>
           </div>
@@ -400,26 +614,30 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
-      <picture>
-        <source srcset="assets/logo.webp" type="image/webp">
-        <img src="assets/logo.png" width="120" height="37" alt="Comprehensive Resources, Inc." class="footer-logo" loading="lazy">
-      </picture>
-      <p class="footer-tagline">Where Caring Counts!</p>
-      <p class="footer-contact">
-        <a href="tel:+17188595000">(718) 859-5000</a> &middot;
-        <a href="https://www.comprehensivenet.com" target="_blank" rel="noopener noreferrer">comprehensivenet.com</a>
-      </p>
-      <p class="footer-address">Brooklyn, NY &middot; Serving the NYC Metro Area Since 1985</p>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <picture>
+            <source srcset="assets/logo.webp" type="image/webp">
+            <img src="assets/logo.png" width="100" height="31" alt="Comprehensive Resources, Inc." class="footer-logo" loading="lazy">
+          </picture>
+          <p class="footer-tagline">Where Caring Counts!</p>
+        </div>
+        <div class="footer-links">
+          <a href="tel:+17188595000">(718) 859-5000</a>
+          <a href="https://www.comprehensivenet.com" target="_blank" rel="noopener noreferrer">comprehensivenet.com</a>
+        </div>
+      </div>
+      <p class="footer-legal">Brooklyn, NY &middot; Serving the NYC Metro Area Since 1985</p>
     </div>
   </footer>
 
-  <!-- ===== STICKY CTA BAR ===== -->
+  <!-- Sticky CTA -->
   <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
     <span class="sticky-cta-text">Free lunch for licensed NY providers</span>
     <button class="btn-sm" onclick="document.getElementById('signup-form').scrollIntoView({behavior:'smooth',block:'center'})">Claim Yours</button>
   </div>
 
-  <!-- ===== SCROLL ANIMATION OBSERVER ===== -->
+  <!-- Scroll animation observer -->
   <script>
     (function(){
       var els = document.querySelectorAll('[data-animate]');
@@ -435,7 +653,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
       els.forEach(function(el){ observer.observe(el); });
     })();
   </script>
